@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 const startingNotes = [
@@ -21,6 +21,7 @@ function Notes() {
   })
   const [formData, setFormData] = useState({ title: '', body: '' })
   const [searchText, setSearchText] = useState('')
+  const titleRef = useRef(null)
   const filteredNotes = notes.filter((note) =>
     note.title.toLowerCase().includes(searchText.toLowerCase()),
   )
@@ -60,6 +61,7 @@ function Notes() {
       { id: Date.now(), title, body },
     ])
     setFormData({ title: '', body: '' })
+    titleRef.current.focus()
   }
 
   return (
@@ -82,6 +84,7 @@ function Notes() {
         <form className="grid gap-3" onSubmit={handleSubmit}>
           <p className="text-[13px] font-normal tracking-wide text-[#949494]">NEW NOTE</p>
           <input
+            ref={titleRef}
             name="title"
             placeholder="Title"
             value={formData.title}
