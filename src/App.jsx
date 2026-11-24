@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Notes from './components/Notes.jsx'
 import Info from './components/Info.jsx'
 import { SettingsContext } from './SettingsContext.js'
  
 function App() {
-  const [largeText, setLargeText] = useState(false)
+  const [largeText, setLargeText] = useState(() => {
+    const saved = localStorage.getItem('largeText')
+    return saved === 'true'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('largeText', String(largeText))
+  }, [largeText])
 
   return (
     <SettingsContext value={{ largeText, setLargeText }}>
