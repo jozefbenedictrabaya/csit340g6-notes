@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 function Notes() {
@@ -19,6 +19,10 @@ function Notes() {
   const filteredNotes = notes.filter((note) =>
     note.title.toLowerCase().includes(searchText.toLowerCase()),
   )
+
+  useEffect(() => {
+    localStorage.setItem('notes', JSON.stringify(notes))
+  }, [notes])
 
   function handleChange(event) {
     const { name, value } = event.target
