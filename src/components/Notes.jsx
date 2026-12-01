@@ -69,7 +69,7 @@ function Notes() {
     }))
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     const title = formData.title.trim()
@@ -79,12 +79,24 @@ function Notes() {
       return
     }
 
-    setNotes((currentNotes) => [
-      ...currentNotes,
-      { id: Date.now(), title, body },
-    ])
-    setFormData({ title: '', body: '' })
-    titleRef.current.focus()
+    try {
+      const res = await fetch(API_URL + '/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, body }),
+      })
+      if (!res.ok) {
+        throw new Error('The server answered ' + res.status)
+      }
+
+      const newNote = await res.json()
+      setNotes((currentNotes) => [...currentNotes, newNote])
+      setFormData({ title: '', body: '' })
+      setError('')
+      titleRef.current.focus()
+    } catch (error) {
+      setError(error instanceof Error ? error.message : String(error))
+    }
   }
 
   return (
