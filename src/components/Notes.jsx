@@ -21,10 +21,21 @@ function Notes() {
     [notes, searchText],
   )
 
-  const handleDelete = useCallback(
-    (id) => setNotes(notes.filter((note) => note.id !== id)),
-    [notes],
-  )
+  const handleDelete = useCallback(async (id) => {
+    try {
+      const res = await fetch(API_URL + '/notes/' + id, {
+        method: 'DELETE',
+      })
+      if (!res.ok) {
+        throw new Error('The server answered ' + res.status)
+      }
+
+      setNotes((currentNotes) => currentNotes.filter((note) => note.id !== id))
+      setError('')
+    } catch (error) {
+      setError(error instanceof Error ? error.message : String(error))
+    }
+  }, [])
 
   useEffect(() => {
     let ignore = false
